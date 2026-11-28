@@ -1,95 +1,95 @@
 # Ustudy
 
-A Django website for a learning center: courses, speakers (mentors), branches, news, and a "sign up for a free lesson" application form. The UI is in Uzbek.
+O'quv markazi uchun Django veb-sayti: kurslar, spikerlar (mentorlar), filiallar, yangiliklar va "Bepul darsga yoziling" ariza formasi.
 
-## Features
+## Imkoniyatlar
 
-- **Courses** — list and detail pages (format, duration, price, target audience, skills, image/video)
-- **Speakers** — mentors, optionally linked to a course
-- **Branches** — addresses with map coordinates
-- **News** — published news with detail pages
-- **Applications** — visitors submit name, phone, branch and course; staff track them in the admin
-- **Admin panel** at `/admin/` for managing all content
+- **Kurslar** — ro'yxat va batafsil sahifalar (format, davomiyligi, narxi, kimlarga mos, ko'nikmalar, rasm/video)
+- **Spikerlar** — mentorlar, kursga bog'lash mumkin
+- **Filiallar** — manzil va xaritadagi koordinatalar
+- **Yangiliklar** — chop etilgan yangiliklar va ularning sahifalari
+- **Arizalar** — tashrif buyuruvchi ismi, telefoni, filial va kursni yuboradi; xodimlar ularni admin panelda kuzatadi
+- **Admin panel** — `/admin/` orqali barcha kontentni boshqarish
 
-## Tech stack
+## Texnologiyalar
 
 Python 3.14 · Django 6.1 · PostgreSQL · Gunicorn · Nginx · Docker Compose
 
-## Project structure
+## Loyiha tuzilishi
 
 ```
-config/      Django settings and root URLs
-courses/     Courses app
-page/        Home, about, contacts, news, speakers, branches, applications
-templates/   HTML templates
-static/      CSS, JS, images
-nginx/       Nginx config
+config/      Django sozlamalari va asosiy URL'lar
+courses/     Kurslar ilovasi
+page/        Bosh sahifa, biz haqimizda, kontaktlar, yangiliklar, spikerlar, filiallar, arizalar
+templates/   HTML shablonlar
+static/      CSS, JS, rasmlar
+nginx/       Nginx konfiguratsiyasi
 ```
 
-## Pages
+## Sahifalar
 
-| URL | Page |
-|-----|------|
-| `/` | Home |
-| `/about-us/` | About us |
-| `/contacts/` | Contacts |
-| `/news/` | News |
-| `/speakers/` | Speakers |
-| `/list_branches/` | Branches |
-| `/apply/` | Application form |
-| `/courses/list_course/` | Course list |
-| `/courses/detail_course/<id>/` | Course detail |
+| URL | Sahifa |
+|-----|--------|
+| `/` | Bosh sahifa |
+| `/about-us/` | Biz haqimizda |
+| `/contacts/` | Kontaktlar |
+| `/news/` | Yangiliklar |
+| `/speakers/` | Spikerlar |
+| `/list_branches/` | Filiallar |
+| `/apply/` | Ariza formasi |
+| `/courses/list_course/` | Kurslar ro'yxati |
+| `/courses/detail_course/<id>/` | Kurs haqida batafsil |
 | `/admin/` | Admin panel |
 
-## Run locally
+## Lokal ishga tushirish
 
-Requires Python 3.14+ and a running PostgreSQL.
+Python 3.14+ va ishlab turgan PostgreSQL kerak.
 
 ```bash
 git clone git@github.com:abiya-abiya/Abdulloh_ustudy.git
 cd Abdulloh_ustudy
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env          # then fill in SECRET_KEY and DB_* values
+cp .env.example .env          # so'ng SECRET_KEY va DB_* qiymatlarini to'ldiring
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
 ```
 
-Open http://127.0.0.1:8000.
+Brauzerda http://127.0.0.1:8000 ni oching.
 
-## Run with Docker
+## Docker bilan ishga tushirish
 
 ```bash
-cp .env.example .env          # set SECRET_KEY and DB_PASSWORD at minimum
+cp .env.example .env          # kamida SECRET_KEY va DB_PASSWORD ni yozing
 docker compose up -d --build
 docker compose exec web python manage.py createsuperuser
 ```
 
-The site is served by Nginx on port 80. Migrations and `collectstatic` run automatically on container start.
+Sayt Nginx orqali 80-portda ishlaydi. Konteyner ishga tushganda migratsiyalar va `collectstatic` avtomatik bajariladi.
 
-Useful commands:
+Foydali buyruqlar:
 
 ```bash
-docker compose ps             # service status
-docker compose logs -f web    # Django logs
-docker compose down           # stop (data volumes are kept)
+docker compose ps             # servislar holati
+docker compose logs -f web    # Django loglari
+docker compose down           # to'xtatish (volume'lar saqlanib qoladi)
 ```
 
-> `docker compose down -v` also deletes the database, uploaded media and certificates.
+> `docker compose down -v` bazani, yuklangan fayllarni va sertifikatlarni ham o'chirib yuboradi.
 
-### Environment variables
+### Muhit o'zgaruvchilari
 
-| Variable | Description |
-|----------|-------------|
-| `SECRET_KEY` | Django secret key (required) |
+| O'zgaruvchi | Tavsif |
+|-------------|--------|
+| `SECRET_KEY` | Django maxfiy kaliti (majburiy) |
 | `DEBUG` | `True` / `False` |
-| `ALLOWED_HOSTS` | Comma-separated hosts |
-| `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT` | PostgreSQL connection (`DB_HOST` is set to `db` automatically in Docker) |
-| `CSRF_TRUSTED_ORIGINS` | Docker only, e.g. `https://example.com` |
-| `NGINX_CONF` | Docker only: which `nginx/<name>.conf` to mount (default `http`) |
+| `ALLOWED_HOSTS` | Vergul bilan ajratilgan hostlar |
+| `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT` | PostgreSQL ulanishi (Docker'da `DB_HOST` avtomatik `db` bo'ladi) |
+| `CSRF_TRUSTED_ORIGINS` | Faqat Docker, masalan `https://example.com` |
+| `NGINX_CONF` | Faqat Docker: qaysi `nginx/<nom>.conf` ulanadi (standart `http`) |
 
-## Tests
+## Testlar
 
 ```bash
 python manage.py test
